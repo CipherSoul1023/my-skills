@@ -1,0 +1,4 @@
+.python
+.venv/
+.acestep
+__pycache__/
