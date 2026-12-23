@@ -85,7 +85,8 @@ function setup() {
     run(base, ['-m', 'venv', venv]);
     const vp = path.join(venv, WIN ? 'Scripts' : 'bin', exe('python'));
     run(vp, ['-m', 'pip', 'install', '-q', '--upgrade', 'pip']);
-    run(vp, ['-m', 'pip', 'install', '-q', 'numpy', 'opencv-python-headless>=4.8,<5', 'pillow', 'soundfile', 'faster-whisper']);
+    // av is capped: faster-whisper 1.2.1 passes an open() option that newer PyAV releases removed
+    run(vp, ['-m', 'pip', 'install', '-q', 'numpy', 'opencv-python-headless>=4.8,<5', 'pillow', 'soundfile', 'faster-whisper', 'av<17']);
     P = findPython();
   }
   say('python + packages', P || false);
