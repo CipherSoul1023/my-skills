@@ -15,7 +15,8 @@ WAV = os.path.join(P, opt('wav', 'work/voice16k.wav'))
 NAME = opt('name', 'words')
 from faster_whisper import WhisperModel
 m = WhisperModel(model, device='cpu', compute_type='int8')
-segs, _ = m.transcribe(WAV, word_timestamps=True, language='en', vad_filter=False)
+xx, _ = sf.read(WAV, dtype='float32')      # 16 kHz samples, not a path: faster-whisper opens files through PyAV, whose newest releases break it
+segs, _ = m.transcribe(xx if xx.ndim == 1 else xx.mean(1), word_timestamps=True, language='en', vad_filter=False)
 words = [{'w': w.word.strip(), 't': round(w.start, 3), 'e': round(w.end, 3)} for s in segs for w in s.words]
 json.dump(words, open(os.path.join(P, f'work/{NAME}.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
 open(os.path.join(P, f'work/{NAME}.txt'), 'w', encoding='utf-8').write(' '.join(f"{w['w']}@{w['t']:.2f}" for w in words) + '\n')
