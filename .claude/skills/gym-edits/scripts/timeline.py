@@ -66,7 +66,8 @@ class Timeline:
     def src(self, i, j):
         """source (proxy) frame shown by shot i, j frames after its start (j may run past its end: under the next flash)"""
         r = self.byi(i)
-        n = int(round(r['src0'] + j * r['speed']))
+        # halves go up: round() sends them to the even number, which shows every second frame twice when src sits on a half frame
+        n = int(np.floor(r['src0'] + j * r['speed'] + 0.5 + 1e-6))
         return int(min(max(0, n), self.nsrc - 1))
 
     def byi(self, i):
